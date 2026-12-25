@@ -1,0 +1,152 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fff9e9">
+<title>Magoly NFT</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;padding:22px;
+  font-family:Arial,sans-serif;
+  background:#fff9e9;color:#57451f;
+}
+header{text-align:center;padding:15px 0}
+.bear{font-size:76px}
+h1{color:#c39528;margin:8px}
+.subtitle{color:#a18a58;font-size:14px}
+.balance,.case,.progress{
+  background:white;border-radius:22px;
+  padding:20px;margin:17px 0;
+  box-shadow:0 5px 18px #d5b65b25;
+}
+.balance{text-align:center}
+.balance strong{
+  display:block;font-size:36px;
+  color:#c39528;margin:9px;
+}
+h2{font-size:21px}
+.case{text-align:center}
+.case-icon{font-size:48px}
+.case p{color:#9b895f;font-size:14px}
+button{
+  border:0;border-radius:14px;
+  padding:14px 22px;
+  background:linear-gradient(90deg,#f9df8b,#eabd4b);
+  color:#63480d;font-weight:bold;font-size:15px;
+}
+button:active{transform:scale(.97)}
+.progress-bar{
+  height:12px;background:#f5edda;
+  border-radius:20px;overflow:hidden;
+}
+.progress-fill{
+  height:100%;width:0%;
+  background:#e9bd4c;transition:.3s;
+}
+.small{text-align:center;color:#a18a58;font-size:12px}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="bear">🧸⭐</div>
+  <h1>Magoly NFT</h1>
+  <div class="subtitle">Маленькие шаги к большой мечте ✨</div>
+</header>
+
+<div class="balance">
+  ТВОИ МОНЕТЫ 🪙
+  <strong id="coins">0</strong>
+  <span>монет</span>
+</div>
+
+<div class="progress">
+  <h2>⭐ Моя копилка</h2>
+  <p>Накопи 1000 монет!</p>
+  <div class="progress-bar">
+    <div class="progress-fill" id="progress"></div>
+  </div>
+  <p id="progressText">0 / 1000</p>
+</div>
+
+<h2>🎁 Коллекция кейсов</h2>
+
+<div class="case">
+  <div class="case-icon">🌼</div>
+  <h2>Солнечный кейс</h2>
+  <p>Стоимость: 10 монет</p>
+  <button onclick="openCase(10)">Открыть кейс</button>
+</div>
+
+<div class="case">
+  <div class="case-icon">⭐</div>
+  <h2>Золотой кейс</h2>
+  <p>Стоимость: 25 монет</p>
+  <button onclick="openCase(25)">Открыть кейс</button>
+</div>
+
+<div class="case">
+  <div class="case-icon">👑</div>
+  <h2>Королевский кейс</h2>
+  <p>Стоимость: 50 монет</p>
+  <button onclick="openCase(50)">Открыть кейс</button>
+</div>
+
+<p class="small">
+  Magoly NFT · Демоверсия приложения 💛
+</p>
+
+<script>
+const tg = window.Telegram?.WebApp;
+if(tg){
+  tg.ready();
+  tg.expand();
+}
+
+let coins = Number(localStorage.getItem("magolyCoins") || 0);
+
+function save(){
+  localStorage.setItem("magolyCoins",coins);
+  document.getElementById("coins").textContent=coins;
+  document.getElementById("progress").style.width=
+    Math.min(coins/1000*100,100)+"%";
+  document.getElementById("progressText").textContent=
+    coins+" / 1000";
+}
+
+function openCase(price){
+  if(coins<price){
+    alert("Пока недостаточно монет 🥺");
+    return;
+  }
+
+  coins-=price;
+
+  const rewards={
+    10:[0,5,10,15,20],
+    25:[0,10,20,30,50],
+    50:[0,20,40,60,100]
+  };
+
+  const list=rewards[price];
+  const reward=list[Math.floor(Math.random()*list.length)];
+
+  coins+=reward;
+  save();
+
+  if(reward===0){
+    alert("В этот раз без награды 💛");
+  }else{
+    alert("Поздравляем! Ты получил "+reward+" монет ⭐");
+  }
+}
+
+save();
+</script>
+</body>
+</html>
+
